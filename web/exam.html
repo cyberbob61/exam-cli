@@ -205,7 +205,7 @@
   .pe-opt { display: grid; grid-template-columns: 52px 1fr auto; align-items: start; padding: 7px 10px 7px 8px; margin: 2px 0; cursor: pointer;
     color: #333; border: 1px dotted transparent; white-space: pre-wrap; }
   .pe-opt:hover { background: #f1f6fb; }
-  .pe-opt.cursor { border-color: #555; }
+  .pe-opt.cursor, .pe-skins.cursor { border: 1px solid #5aa9e6; box-shadow: 0 0 0 1px #5aa9e6; background: #eef6fd; }
   .pe-mark { position: relative; width: 13px; height: 13px; margin: 4px 0 0 6px; border: 1.5px solid #444; background: #fff; }
   .pe-mark.radio { border-radius: 50%; }
   .pe-mark.radio.on::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: #222; }
@@ -229,7 +229,8 @@
   .pe-btn u { text-underline-offset: 2px; }
   /* dropdown rows on the white page */
   .pe-drops .pro-drop { border-color: #c9d6e3; color: #333; border-radius: 2px; }
-  .pe-drops .pro-drop:hover, .pe-drops .pro-drop.cursor { border-color: #7f9db9; }
+  .pe-drops .pro-drop:hover { border-color: #7f9db9; }
+  .pe-drops .pro-drop.cursor { border-color: #5aa9e6; box-shadow: 0 0 0 1px #5aa9e6; }
   .pe-drops .pro-drop .letter { border-color: #888; color: #555; }
   .pe-drops .pro-select { background: #fff; border-color: #7f9db9; border-radius: 0; color: #222; }
   .pe-drops .pro-select.empty { color: #888; }
@@ -284,7 +285,6 @@
   .pe-table.review td.txt { max-width: 0; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pe-list .pe-opt { grid-template-columns: 40px 1fr; padding: 2px 8px; margin: 0; }
   .pe-skins { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 6px 8px; border: 1px dotted transparent; }
-  .pe-skins.cursor { border-color: #555; }
   .pe-skin { display: flex; align-items: center; gap: 10px; cursor: pointer; color: #333; }
   .pe-skin .pe-mark { margin: 0; }
   .pe-score { margin-bottom: 14px; padding: 10px 14px; border: 1px solid var(--pe-edge); background: #f5f8fb; font-size: 16px; }
