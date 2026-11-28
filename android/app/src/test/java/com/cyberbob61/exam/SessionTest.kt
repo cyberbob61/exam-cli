@@ -25,6 +25,24 @@ class SessionTest {
     }
 
     @Test
+    fun dropdownRows() {
+        val q = Question(
+            type = "dropdown", text = "?",
+            drops = listOf(Drop("a", listOf(Choice("Yes", true), Choice("No"))), Drop("b", listOf(Choice("Yes"), Choice("No", true)))),
+        )
+        val s = Session(Exam(questions = listOf(q)), alwaysExplain = false)
+        assertFalse(s.answered(0))
+        assertFalse(s.isRight(0))
+        s.choose(0, 0, 0)
+        assertTrue(s.answered(0))
+        assertFalse(s.isRight(0)) // row 2 still empty
+        s.choose(0, 1, 1)
+        assertTrue(s.isRight(0))
+        s.choose(0, 1, 0)
+        assertFalse(s.isRight(0))
+    }
+
+    @Test
     fun alwaysShowAnswersStartsChecked() {
         val exam = Exam(questions = listOf(q(false, true), q(true, false)))
         assertTrue(Session(exam, alwaysExplain = true, alwaysShow = true).shown.all { it })

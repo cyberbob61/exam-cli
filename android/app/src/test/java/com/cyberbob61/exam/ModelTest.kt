@@ -10,6 +10,19 @@ class ModelTest {
     private fun correct(q: Question) = q.choices.indices.filter { q.choices[it].correct }
 
     @Test
+    fun dropdownJson() {
+        val src = """{"questions":[{"type":"dropdown","text":"?","drops":[""" +
+            """{"text":"a","choices":[{"text":"Yes","correct":true},{"text":"No"}]},""" +
+            """{"text":"b","choices":[{"text":"Yes"},{"text":"No","correct":true}]}]}]}"""
+        val q = readExam("d.json", src.toByteArray()).questions[0]
+        assertTrue(q.dropdown)
+        assertEquals(2, q.drops.size)
+        assertTrue(q.isRightRows(listOf(0, 1)))
+        assertFalse(q.isRightRows(listOf(0, 0)))
+        assertFalse(q.isRightRows(listOf(-1, 1)))
+    }
+
+    @Test
     fun vceFormat() {
         val e = parseTxt(
             "Demo\n\nDesc\n\n1. Pick one.\n\nA. x\nB. y\n\nAnswer: B\n\nBecause.\n\n" +

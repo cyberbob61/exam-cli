@@ -11,20 +11,30 @@ import java.nio.charset.CodingErrorAction
 @Serializable
 data class Choice(val text: String = "", val correct: Boolean = false)
 
+/** one row of a dropdown question: a statement and its own list, one option of which is right */
+@Serializable
+data class Drop(val text: String = "", val choices: List<Choice> = emptyList())
+
 @Serializable
 data class Question(
-    /** "single" or "multiple"; "fill" from older files opens as single */
+    /** "single", "multiple" or "dropdown"; "fill" from older files opens as single */
     val type: String = "single",
     val text: String = "",
     /** data: URL, so one .json file carries everything */
     val image: String = "",
     val choices: List<Choice> = emptyList(),
+    /** dropdown: the rows, in place of choices */
+    val drops: List<Drop> = emptyList(),
     val explanation: String = "",
     val shuffle: Boolean = true,
 ) {
     val multiple get() = type == "multiple"
+    val dropdown get() = type == "dropdown"
 
     fun isRight(picks: Set<Int>) = choices.indices.all { choices[it].correct == (it in picks) }
+
+    /** dropdown: rows[r] is the option chosen in row r (-1 none); right when every row has its right option */
+    fun isRightRows(rows: List<Int>) = drops.indices.all { drops[it].choices.getOrNull(rows.getOrElse(it) { -1 })?.correct == true }
 }
 
 /** version 0.2 files held several exams ("Exam A", "Exam B"); read only to merge them */

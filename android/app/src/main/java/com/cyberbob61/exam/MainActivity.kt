@@ -58,6 +58,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -125,6 +127,8 @@ class Session(val exam: Exam, val alwaysExplain: Boolean, alwaysShow: Boolean = 
     val shown = mutableStateListOf<Boolean>().apply { repeat(n) { add(alwaysShow) } }
     val flagged = mutableStateListOf<Boolean>().apply { repeat(n) { add(false) } }
     var inReview by mutableStateOf(false)
+    /** dropdown questions: the option chosen in each row, -1 for none */
+    val rows = mutableStateListOf<List<Int>>().apply { exam.questions.forEach { q -> add(List(q.drops.size) { -1 }) } }
 
     fun toggle(k: Int, j: Int) {
         val q = exam.questions[k]
@@ -135,8 +139,15 @@ class Session(val exam: Exam, val alwaysExplain: Boolean, alwaysShow: Boolean = 
         inReview = true
     }
 
+    /** dropdown: option j in row r of question k */
+    fun choose(k: Int, r: Int, j: Int) {
+        rows[k] = rows[k].toMutableList().also { it[r] = j }
+    }
+
+    fun answered(k: Int) = if (exam.questions[k].dropdown) rows[k].any { it >= 0 } else picks[k].isNotEmpty()
+
     // a chosen answer counts as given; Show only reveals the right one
-    fun isRight(k: Int) = picks[k].isNotEmpty() && exam.questions[k].isRight(picks[k])
+    fun isRight(k: Int) = exam.questions[k].let { q -> if (q.dropdown) q.isRightRows(rows[k]) else picks[k].isNotEmpty() && q.isRight(picks[k]) }
 }
 
 class AppModel(app: Application) : AndroidViewModel(app) {
@@ -427,6 +438,7 @@ fun QuestionBody(q: Question, s: Session, k: Int) {
     if (bmp != null) Image(bmp, null, Modifier.fillMaxWidth().padding(vertical = 8.dp), contentScale = ContentScale.FillWidth)
     if (q.multiple) Text("Choose ${q.choices.count { it.correct }}.", color = Color.Gray, modifier = Modifier.padding(top = 6.dp))
     Spacer(Modifier.height(8.dp))
+    if (q.dropdown) DropRows(q, s, k)
     q.choices.forEachIndexed { j, c ->
         val picked = j in s.picks[k]
         val (bg, label) = when {
@@ -448,6 +460,54 @@ fun QuestionBody(q: Question, s: Session, k: Int) {
         Column(Modifier.fillMaxWidth().padding(top = 14.dp).background(PAGE, RoundedCornerShape(6.dp)).border(1.dp, LINE, RoundedCornerShape(6.dp)).padding(12.dp)) {
             Text("Explanation", fontWeight = FontWeight.Bold)
             Text(q.explanation.ifBlank { "(no explanation)" })
+        }
+    }
+}
+
+/** dropdown rows: the statement, and under it a box that opens the row's list; Check colours each row */
+@Composable
+fun DropRows(q: Question, s: Session, k: Int) {
+    val shown = s.shown[k]
+    q.drops.forEachIndexed { r, d ->
+        val j = s.rows[k].getOrElse(r) { -1 }
+        val chosen = d.choices.getOrNull(j)
+        val right = d.choices.firstOrNull { it.correct }
+        val bg = when {
+            !shown || chosen == null -> Color.Transparent
+            chosen.correct -> GREEN_BG
+            else -> RED_BG
+        }
+        var open by remember(k, r) { mutableStateOf(false) }
+        Column(
+            Modifier.fillMaxWidth().padding(vertical = 4.dp).background(bg, RoundedCornerShape(6.dp))
+                .border(1.dp, Color(0xFFDDDDDD), RoundedCornerShape(6.dp)).padding(10.dp),
+        ) {
+            Text("${r + 1}. ${d.text}", fontSize = 16.sp)
+            // the right option under the statement once Check is pressed, unless it is the one chosen
+            if (shown && right != null && chosen?.correct != true) {
+                Text("✓ ${right.text}", color = GREEN, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 2.dp))
+            }
+            Box(Modifier.padding(top = 6.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(4.dp)).border(1.dp, LINE, RoundedCornerShape(4.dp))
+                        .clickable { open = true }.padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(chosen?.text ?: "Select…", Modifier.weight(1f), color = if (chosen == null) Color.Gray else Color.Black, fontSize = 15.sp)
+                    Text("▾", color = Color.Gray)
+                }
+                DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                    d.choices.forEachIndexed { jj, c ->
+                        DropdownMenuItem(
+                            text = { Text("${letter(jj)}. ${c.text}", fontWeight = if (jj == j) FontWeight.Bold else FontWeight.Normal) },
+                            onClick = {
+                                s.choose(k, r, jj)
+                                open = false
+                            },
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -506,7 +566,7 @@ fun ReviewScreen(m: AppModel, s: Session) {
         LazyColumn(Modifier.padding(pad).fillMaxSize().background(Color.White).then(swipeBack)) {
             itemsIndexed(s.exam.questions) { k, q ->
                 val (color, label) = when {
-                    s.picks[k].isEmpty() -> Color.Gray to "UNANSWERED"
+                    !s.answered(k) -> Color.Gray to "UNANSWERED"
                     s.isRight(k) -> GREEN to "CORRECT"
                     else -> RED to "INCORRECT"
                 }

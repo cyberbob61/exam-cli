@@ -130,7 +130,7 @@ JSON, one exam per file:
 }
 ```
 
-- `type`: `single`, `multiple` or `dropdown` (web page only for now).
+- `type`: `single`, `multiple` or `dropdown`.
 - `image`: optional `data:image/png;base64,...` URL.
 - A `dropdown` question has `drops` instead of `choices`: rows, each a statement with its own list, one
   option of which is right. Click a row (or Enter, Space) to open its list, pick with a click, Enter or A–F;
