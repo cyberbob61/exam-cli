@@ -46,6 +46,9 @@ They are built by `.github/workflows/build.yml` on every push to `master`; a `v*
     and beside it the accuracy count and an answer sheet of every question (click one to jump to it).
     A question opens with nothing chosen: the first Enter chooses the option under the pointer, the next one checks.
     Changing the question keeps the page scrolled where it was.
+  - `Pearson`: a test-centre window, white page in a blue frame, the exam title and `1 of 53` on top
+    (no timer: `Time Remaining UU:UU`). Flag for Review (M), Navigator (V) lists every question with its
+    status and flag, and Help, Review, Previous, Check and Next sit in the bottom bar.
 - A `.txt` exam is read on the fly; the page cannot write a `.json` beside it.
 - Every key below also has a button in the bottom bar, and options can be clicked.
 
@@ -127,8 +130,23 @@ JSON, one exam per file:
 }
 ```
 
-- `type`: `single` or `multiple`.
+- `type`: `single`, `multiple` or `dropdown` (web page only for now).
 - `image`: optional `data:image/png;base64,...` URL.
+- A `dropdown` question has `drops` instead of `choices`: rows, each a statement with its own list, one
+  option of which is right. Click a row (or Enter, Space) to open its list, pick with a click, Enter or A–F;
+  Enter checks once every row is chosen. `random answers` shuffles the rows, not the lists.
+
+  ```json
+  {
+    "type": "dropdown",
+    "text": "Select Yes if the statement is true. Otherwise, select No.",
+    "drops": [
+      { "text": "Dense retrieval recovers paraphrased intent.", "choices": [{ "text": "Yes", "correct": true }, { "text": "No" }] },
+      { "text": "Random sampling is a sound retrieval strategy.", "choices": [{ "text": "Yes" }, { "text": "No", "correct": true }] }
+    ],
+    "explanation": ""
+  }
+  ```
 - Text between two lines of ```` ``` ```` in a question is shown as code.
 
 Two text formats are read as well. A question without two options or without an answer (e.g. HOTSPOT) is left out.

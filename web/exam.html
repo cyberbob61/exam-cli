@@ -28,6 +28,10 @@
   .row.correct, .row.answer { background: var(--green); color: var(--white); }
   .row.incorrect { background: var(--red); color: var(--white); }
   .row.unanswered { background: var(--gray); color: var(--white); }
+  .row .pick { color: var(--teal); }
+  .row .good { color: #9be28a; font-weight: bold; }
+  .row.dropopt { color: var(--text); }
+  .row.dropopt.cur { background: var(--purple); color: var(--white); }
   .row.error { color: var(--err); cursor: default; }
   .row.review.cur { outline: 2px solid var(--blue); }
   .text { white-space: pre-wrap; color: var(--white); }
@@ -92,6 +96,31 @@
     border: 1px solid var(--edge); border-radius: 7px; cursor: pointer; white-space: pre-wrap; color: #e3e8f2; font-size: 15px; line-height: 1.5; }
   .pro-opt:hover { border-color: #3a4250; }
   .pro-opt.cursor { border-color: #30374a; }
+  .pro-drop { position: relative; display: grid; grid-template-columns: auto 1fr minmax(150px, 36%); gap: 14px; align-items: center; margin: 0 0 11px;
+    padding: 10px 12px 10px 17px; border: 1px solid var(--edge); border-radius: 7px; cursor: pointer; color: #e3e8f2; font-size: 15px; line-height: 1.5; }
+  .pro-drop:hover { border-color: #3a4250; }
+  .pro-drop.cursor { border-color: #30374a; }
+  .pro-drop.correct { border-color: var(--ok); background: rgba(119, 188, 156, .08); }
+  .pro-drop.incorrect { border-color: var(--bad); background: rgba(229, 133, 127, .08); }
+  .pro-drop.correct .letter { background: var(--ok); border-color: var(--ok); color: #0f131b; }
+  .pro-drop.incorrect .letter { background: var(--bad); border-color: var(--bad); color: #0f131b; }
+  .pro-drop.sel .letter { border-color: var(--accent); color: var(--accent); }
+  .pro-select { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid #343b48;
+    border-radius: 6px; background: #121722; font-size: 14px; line-height: 1.35; }
+  .pro-select.empty { color: #7d8593; }
+  .pro-select i { font-style: normal; color: #8f9bab; font-size: 11px; }
+  .pro-drop.open .pro-select, .pro-drop.sel .pro-select { border-color: #56688f; }
+  .pro-drop.correct .pro-select { border-color: var(--ok); color: var(--ok); }
+  .pro-drop.incorrect .pro-select { border-color: var(--bad); color: var(--bad); }
+  .pro-drop-answer { margin-top: 4px; color: var(--ok); font-size: 13px; }
+  .pro-menu { position: absolute; z-index: 4; right: 12px; top: calc(100% - 8px); min-width: 36%; max-width: 70%; padding: 4px;
+    background: #1b2130; border: 1px solid #343b48; border-radius: 8px; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); cursor: default; }
+  .pro-menu-opt { display: flex; gap: 10px; padding: 7px 10px; border-radius: 5px; font-size: 14px; line-height: 1.4; cursor: pointer; }
+  .pro-menu-opt b { font: 500 10.5px/19px var(--mono); color: #8f9bab; }
+  .pro-menu-opt:hover, .pro-menu-opt.hl { background: #263149; }
+  .pro-menu-opt.on { color: var(--accent); }
+  @media (max-width: 560px) { .pro-drop { grid-template-columns: auto 1fr; } .pro-select { grid-column: 2; } .pro-menu { left: 12px; max-width: none; } }
+  .pro-drop .letter,
   .pro-opt .letter { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-top: -2px; border: 1px solid #4b525e; border-radius: 50%;
     font: 500 10.5px/1 var(--mono); color: #8f9bab; }
   .pro-opt.sel { border-color: var(--accent); background: rgba(150, 175, 228, .08); }
@@ -144,6 +173,122 @@
   .pro-sheet-row i.ok { background: var(--ok); border-color: var(--ok); color: #0f131b; }
   .pro-sheet-row i.bad { background: var(--bad); border-color: var(--bad); color: #0f131b; }
   .pro-fold { display: none; }
+
+  /* ---- skin Pearson: a test-centre window, white page in a blue frame ---- */
+  :root[data-skin="Pearson"] {
+    color-scheme: light;
+    --bg: #ffffff; --panel: #e9f0f7; --teal: #0075b3; --blue: #0075b3; --text: #222222; --white: #000000;
+    --dim: #666666; --purple: #cfe3f5; --green: #d6efd0; --red: #f8d5d5; --err: #c62828; --gray: #eef2f6; --rule: #b9c9da;
+    --pe-blue: #0075b3; --pe-sub: #8eb5e4; --pe-line: #4189be; --pe-edge: #b3cbe0;
+    --pe-font: Tahoma, Verdana, "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  }
+  [data-skin="Pearson"] body { font: 15px/1.45 var(--pe-font); }
+  [data-skin="Pearson"] .row { font-family: var(--pe-font); }
+  [data-skin="Pearson"] button, [data-skin="Pearson"] label.btn { border-radius: 2px; }
+  [data-skin="Pearson"] main:has(.pe-frame) { max-width: none; padding: 0; }
+  [data-skin="Pearson"] .ask { bottom: 48px; border-radius: 2px; font-family: var(--pe-font); }
+  .pe-frame { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--pe-blue); color: #222; font: 15px/1.45 var(--pe-font); }
+  .pe-frame svg { width: 15px; height: 15px; flex: none; }
+  .pe-title { display: flex; align-items: center; gap: 16px; min-height: 46px; padding: 3px 12px 3px 10px; color: #fff; border-top: 2px solid #006bae; }
+  .pe-name { flex: 1; font-size: 20px; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pe-right { display: grid; justify-items: end; font-size: 14px; line-height: 1.35; }
+  .pe-right > span { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .pe-sub { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding: 0 10px 0 12px;
+    background: var(--pe-sub); border-top: 2px solid #cae2ee; color: #fff; font-size: 13px; }
+  [data-skin="Pearson"] .pe-flag { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border: 0; background: none; color: #fff; font: 15px var(--pe-font); }
+  [data-skin="Pearson"] .pe-flag:hover { color: #fff; text-decoration: underline; }
+  .pe-main { flex: 1; overflow: auto; margin: 0 7px 0 14px; background: #fff; border-left: 1px solid var(--pe-edge); }
+  .pe-page { max-width: 1100px; padding: 18px 26px 32px; }
+  .pe-q { white-space: pre-wrap; color: #333; margin-bottom: 14px; }
+  .pe-q + pre.code, .pe-page pre.code { background: #f4f6f8; border-left-color: var(--pe-edge); color: #222; font: 13px/1.45 Consolas, "Cascadia Mono", monospace; }
+  .pe-note { color: #555; font-style: italic; margin: -6px 0 10px; }
+  .pe-opt { display: grid; grid-template-columns: 52px 1fr auto; align-items: start; padding: 7px 10px 7px 8px; margin: 2px 0; cursor: pointer;
+    color: #333; border: 1px dotted transparent; white-space: pre-wrap; }
+  .pe-opt:hover { background: #f1f6fb; }
+  .pe-opt.cursor { border-color: #555; }
+  .pe-mark { position: relative; width: 13px; height: 13px; margin: 4px 0 0 6px; border: 1.5px solid #444; background: #fff; }
+  .pe-mark.radio { border-radius: 50%; }
+  .pe-mark.radio.on::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: #222; }
+  .pe-mark.box.on::after { content: "✓"; position: absolute; inset: -4px 0 0 1px; font: bold 13px/1 Arial, sans-serif; color: #222; }
+  .pe-opt.sel { background: #e4eef8; }
+  .pe-opt.correct, .pe-opt.answer { background: #def2d8; }
+  .pe-opt.incorrect { background: #fadcdc; }
+  .pe-label { padding-left: 16px; font-weight: bold; white-space: nowrap; }
+  .pe-opt.correct .pe-label, .pe-opt.answer .pe-label { color: #2e7d32; }
+  .pe-opt.incorrect .pe-label { color: #c62828; }
+  .pe-box { margin-top: 18px; border: 1px solid var(--pe-edge); background: #f5f8fb; padding: 10px 14px; white-space: pre-wrap; }
+  .pe-box-title { margin: -10px -14px 8px; padding: 4px 14px; background: var(--pe-sub); color: #fff; font-weight: bold; font-size: 13px; }
+  .pe-box .help { grid-template-columns: 12ch 1fr; }
+  .pe-bottom { display: flex; align-items: stretch; min-height: 34px; padding: 0 2px 2px 12px; border-bottom: 2px solid var(--pe-edge); }
+  .pe-space { flex: 1; }
+  [data-skin="Pearson"] .pe-btn { display: flex; align-items: center; gap: 6px; padding: 3px 12px; margin: 3px 0 0; border: 0; border-left: 1px solid var(--pe-line);
+    border-right: 1px solid var(--pe-line); border-radius: 0; background: none; color: #fff; font: 15px var(--pe-font); }
+  [data-skin="Pearson"] .pe-btn + .pe-btn { border-left: 0; }
+  [data-skin="Pearson"] .pe-btn:hover { background: #0a83c4; color: #fff; }
+  [data-skin="Pearson"] .pe-next { border: 1px solid var(--pe-edge); margin-left: 4px; font-weight: bold; flex-direction: row-reverse; }
+  .pe-btn u { text-underline-offset: 2px; }
+  /* dropdown rows on the white page */
+  .pe-drops .pro-drop { border-color: #c9d6e3; color: #333; border-radius: 2px; }
+  .pe-drops .pro-drop:hover, .pe-drops .pro-drop.cursor { border-color: #7f9db9; }
+  .pe-drops .pro-drop .letter { border-color: #888; color: #555; }
+  .pe-drops .pro-select { background: #fff; border-color: #7f9db9; border-radius: 0; color: #222; }
+  .pe-drops .pro-select.empty { color: #888; }
+  .pe-drops .pro-select i { color: #fff; background: var(--pe-blue); margin: -7px -10px -7px 0; padding: 7px 7px; }
+  .pe-drops .pro-drop.sel .pro-select, .pe-drops .pro-drop.open .pro-select { border-color: var(--pe-blue); }
+  .pe-drops .pro-drop.correct { background: #def2d8; border-color: #6fb86a; }
+  .pe-drops .pro-drop.incorrect { background: #fadcdc; border-color: #e08b8b; }
+  .pe-drops .pro-drop.correct .pro-select { color: #2e7d32; border-color: #6fb86a; }
+  .pe-drops .pro-drop.incorrect .pro-select { color: #c62828; border-color: #e08b8b; }
+  .pe-drops .pro-drop-answer { color: #2e7d32; }
+  .pe-drops .pro-menu { background: #fff; border: 1px solid #7f9db9; border-radius: 0; box-shadow: 2px 3px 8px rgba(0, 0, 0, .25); padding: 0; }
+  .pe-drops .pro-menu-opt { border-radius: 0; color: #222; }
+  .pe-drops .pro-menu-opt b { color: #777; }
+  .pe-drops .pro-menu-opt:hover, .pe-drops .pro-menu-opt.hl { background: #3399ff; color: #fff; }
+  .pe-drops .pro-menu-opt.hl b, .pe-drops .pro-menu-opt:hover b { color: #fff; }
+  .pe-drops .pro-menu-opt.on { color: var(--pe-blue); font-weight: bold; }
+  /* the Navigator window */
+  .pe-nav { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(0, 0, 0, .25); }
+  .pe-nav-win { width: min(720px, 94vw); max-height: 82vh; display: flex; flex-direction: column; background: #fff; border: 2px solid var(--pe-blue); box-shadow: 0 8px 30px rgba(0, 0, 0, .35); }
+  .pe-nav-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 4px 12px; background: var(--pe-blue); color: #fff; }
+  [data-skin="Pearson"] .pe-nav-head .pe-btn { margin: 0; border: 1px solid var(--pe-edge); }
+  .pe-nav-list { overflow: auto; }
+  .pe-nav table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .pe-nav th { position: sticky; top: 0; background: var(--pe-sub); color: #fff; text-align: left; font-weight: normal; padding: 5px 12px; }
+  .pe-nav td { padding: 4px 12px; border-bottom: 1px solid #e3e9ef; cursor: pointer; }
+  .pe-nav td svg { width: 15px; height: 15px; }
+  .pe-nav td.un { color: #c62828; }
+  .pe-nav tr:hover td { background: #eef5fc; }
+  .pe-nav tr.cur td { background: #cfe3f5; }
+  @media (max-width: 640px) { .pe-name { font-size: 16px; } .pe-page { padding: 14px 12px 24px; } .pe-opt { grid-template-columns: 34px 1fr; } .pe-label { grid-column: 2; padding: 0; }
+    .pe-main { margin: 0 4px 0 6px; } [data-skin="Pearson"] .pe-btn { padding: 3px 7px; font-size: 13px; } .pe-btn svg { display: none; } }
+
+  /* Pearson exam list and review */
+  .pe-sect { margin: 18px 0 8px; padding: 4px 10px; background: var(--pe-sub); color: #fff; font-weight: bold; font-size: 14px; }
+  .pe-sect:first-child { margin-top: 0; }
+  .pe-intro { margin: 8px 4px; color: #444; }
+  .pe-hint { align-self: center; color: #dbe9f6; font-size: 13px; padding-right: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  label.pe-btn { cursor: pointer; }
+  .pe-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .pe-table th { text-align: left; font-weight: normal; color: #555; padding: 4px 10px; border-bottom: 2px solid var(--pe-edge); }
+  .pe-table td { padding: 5px 10px; border-bottom: 1px solid #e3e9ef; cursor: pointer; color: #333; }
+  .pe-table .n { text-align: right; width: 1%; white-space: nowrap; }
+  .pe-table td.dir { color: var(--pe-blue); }
+  .pe-table td.err { color: #c62828; }
+  .pe-table tr:hover td { background: #eef5fc; }
+  .pe-table tr.cur td { background: #cfe3f5; }
+  .pe-table tr.cur td:first-child { box-shadow: inset 2px 0 0 var(--pe-blue); }
+  .pe-table td.ok { color: #2e7d32; font-weight: bold; }
+  .pe-table td.bad { color: #c62828; font-weight: bold; }
+  .pe-table td.un { color: #777; }
+  .pe-table td svg { width: 15px; height: 15px; }
+  .pe-table.review td.txt { max-width: 0; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pe-list .pe-opt { grid-template-columns: 40px 1fr; padding: 2px 8px; margin: 0; }
+  .pe-skins { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 6px 8px; border: 1px dotted transparent; }
+  .pe-skins.cursor { border-color: #555; }
+  .pe-skin { display: flex; align-items: center; gap: 10px; cursor: pointer; color: #333; }
+  .pe-skin .pe-mark { margin: 0; }
+  .pe-score { margin-bottom: 14px; padding: 10px 14px; border: 1px solid var(--pe-edge); background: #f5f8fb; font-size: 16px; }
+  .pe-score b { color: var(--pe-blue); font-size: 20px; }
 </style>
 </head>
 <body>
@@ -249,8 +394,13 @@ function readExam(name, bytes) {
   const exam = {
     title: raw.title ?? "Untitled Exam", code: raw.code ?? "000-000",
     questions: all.map((q) => ({
-      type: q.type === "multiple" ? "multiple" : "single", text: String(q.text ?? ""), image: String(q.image ?? ""),
+      type: ["multiple", "dropdown"].includes(q.type) ? q.type : "single", text: String(q.text ?? ""), image: String(q.image ?? ""),
       choices: (q.choices || []).map((c) => ({ text: String(c.text ?? ""), correct: !!c.correct })),
+      // dropdown: rows, each a statement with its own list of options (one of them right)
+      drops: q.type !== "dropdown" ? [] : (q.drops || []).map((d) => ({
+        text: String(d.text ?? ""),
+        choices: (d.choices || []).map((c) => (typeof c === "string" ? { text: c, correct: false } : { text: String(c.text ?? ""), correct: !!c.correct })),
+      })),
       explanation: String(q.explanation ?? ""),
       // false keeps the options in file order ("All of the above" and the like)
       shuffle: q.shuffle !== false,
@@ -262,11 +412,14 @@ function readExam(name, bytes) {
 
 /** answer state of one question: single-choice starts with A chosen, multiple-choice with nothing ticked */
 function newState(q) {
+  // dropdown: picks[r] is the option chosen in row r (-1 none); open is the row whose list is open, hl its highlighted option
+  if (q.type === "dropdown") return { picks: q.drops.map(() => -1), submitted: false, show: false, explain: false, cursor: 0, open: -1, hl: 0 };
   return { picks: q.choices.map((_, j) => q.type === "single" && j === 0), submitted: false, show: false, explain: false, cursor: 0 };
 }
 
 /** "always show answers": S already pressed and the pointer on the first right option (single-choice selects it) */
 function withAnswer(q) {
+  if (q.type === "dropdown") return { ...newState(q), show: true, picks: q.drops.map((d) => d.choices.findIndex((c) => c.correct)) };
   const s = { ...newState(q), show: true };
   const j = q.choices.findIndex((c) => c.correct);
   if (j >= 0) { if (q.type === "single") pick(q, s, j); else s.cursor = j; }
@@ -275,6 +428,15 @@ function withAnswer(q) {
 
 /** choose option j (single) or flip it (multiple); the cursor follows */
 function pick(q, s, j) {
+  if (q.type === "dropdown") {
+    // option j in the open row (or the row under the pointer), then on to the next row
+    const r = s.open >= 0 ? s.open : s.cursor;
+    if (s.submitted || !q.drops[r] || j >= q.drops[r].choices.length) return;
+    s.picks[r] = j;
+    s.open = -1;
+    s.cursor = Math.min(q.drops.length - 1, r + 1);
+    return;
+  }
   if (s.submitted || j >= s.picks.length) return;
   s.cursor = j;
   if (q.type === "single") s.picks = s.picks.map((_, k) => k === j);
@@ -283,18 +445,50 @@ function pick(q, s, j) {
 
 /** single-choice: the selection itself moves; multiple: just the cursor */
 function arrow(q, s, up) {
+  // dropdown: through the open list, or else from row to row
+  if (q.type === "dropdown") {
+    if (s.submitted || !q.drops.length) return;
+    if (s.open >= 0) { const m = q.drops[s.open].choices.length; s.hl = up ? Math.max(0, s.hl - 1) : Math.min(m - 1, s.hl + 1); }
+    else s.cursor = up ? Math.max(0, s.cursor - 1) : Math.min(q.drops.length - 1, s.cursor + 1);
+    return;
+  }
   const n = s.picks.length;
   if (s.submitted || !n) return;
   s.cursor = up ? Math.max(0, s.cursor - 1) : Math.min(n - 1, s.cursor + 1);
   if (q.type === "single") pick(q, s, s.cursor);
 }
 
-const isRight = (q, s) => q.choices.every((c, j) => c.correct === s.picks[j]);
+const isRight = (q, s) => (q.type === "dropdown"
+  ? q.drops.every((d, r) => !!d.choices[s.picks[r]]?.correct)
+  : q.choices.every((c, j) => c.correct === s.picks[j]));
+
+/** dropdown: open row r's list, or close it when it is the open one */
+function dropToggle(q, s, r) {
+  if (s.submitted || !q.drops[r]) return;
+  if (s.open === r) { s.open = -1; return; }
+  s.open = r;
+  s.cursor = r;
+  s.hl = Math.max(0, s.picks[r]);
+}
+
+/** dropdown row r: plain, sel (chosen), correct, incorrect */
+function dropKind(q, s, r, reveal) {
+  if (s.submitted && reveal) return q.drops[r].choices[s.picks[r]]?.correct ? "correct" : "incorrect";
+  return s.picks[r] >= 0 ? "sel" : "plain";
+}
 
 /** first Enter submits; true when the answer was already checked, i.e. go on.
  *  multiple-choice: Enter on a row that is not chosen yet chooses it; on a chosen row it checks */
 function enter(q, s) {
   if (s.submitted) return true;
+  // dropdown: Enter chooses in an open list; with every row chosen it checks; else it opens the next row to fill
+  if (q.type === "dropdown") {
+    if (s.open >= 0) { pick(q, s, s.hl); return false; }
+    const empty = s.picks.indexOf(-1);
+    if (empty < 0) { s.submitted = q.drops.length > 0; return false; }
+    dropToggle(q, s, s.picks[s.cursor] < 0 ? s.cursor : empty);
+    return false;
+  }
   if (q.type === "multiple" && s.picks[s.cursor] === false) { s.picks[s.cursor] = true; return false; }
   // single-choice with nothing chosen yet (the http_pro skin starts that way): choose the row under the pointer
   if (!s.picks.includes(true)) { if (s.picks.length) s.picks[s.cursor] = true; return false; }
@@ -324,9 +518,9 @@ const shuffled = (list) => {
   for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
   return a;
 };
-const KEYS = [["A–D, F", "choose option (or 1–6)"], ["↑ / ↓", "move"], ["Space", "choose / toggle"], ["Enter", "choose / check / next"],
+const KEYS = [["A–D, F", "choose option (or 1–6)"], ["↑ / ↓", "move"], ["Space", "choose / toggle (dropdown: open or close the row's list)"], ["Enter", "choose / check / next"],
   ["S", "show answer"], ["E", "explain"], ["I", "enlarge picture"], ["← / →", "previous / next question (also P / N)"],
-  ["R", "review all questions"], ["H", "hide help"], ["Q, Esc", "quit to the exam list"]];
+  ["R", "review all questions"], ["M, V", "Pearson skin: flag for review, navigator"], ["H", "hide help"], ["Q, Esc", "quit to the exam list"]];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -336,7 +530,7 @@ try { const saved = JSON.parse(localStorage.getItem("exam-opts")); if (Array.isA
 const saveOpts = () => { try { localStorage.setItem("exam-opts", JSON.stringify(opts)); } catch {} };
 
 // skins: names of the :root[data-skin] blocks in the style; Enter on the skin row goes to the next one
-const SKINS = ["terminal", "http_pro"];
+const SKINS = ["terminal", "http_pro", "Pearson"];
 let skin = "terminal";
 try { skin = SKINS.includes(localStorage.getItem("exam-skin")) ? localStorage.getItem("exam-skin") : skin; } catch {}
 const applySkin = () => { document.documentElement.dataset.skin = skin; try { localStorage.setItem("exam-skin", skin); } catch {} };
@@ -397,6 +591,72 @@ function go(path) {
   renderMenu(true);
 }
 
+/** Pearson: the blue window around a screen that is not a question (exam list, review) */
+function peWindow(title, right, sub, page, bottom) {
+  return `<div class="pe-frame"><div class="pe-title"><span class="pe-name">${esc(title)}</span><span class="pe-right">${right}</span></div>` +
+    `<div class="pe-sub"><span>${sub}</span></div><div class="pe-main"><div class="pe-page">${page}</div></div>` +
+    `<div class="pe-bottom">${bottom}</div></div>`;
+}
+
+/** Pearson exam list: exams as a table, options as check boxes, skins as radio buttons, all in one window */
+function renderMenuPearson(rows) {
+  const exams = rows.filter((r) => !r.dir).length;
+  const where = rootName ? rootName + "/" + dir : dir;
+  let h = `<div class="pe-sect">Exams</div>`;
+  if (!files.length) {
+    h += `<p class="pe-intro">Open the folder with your exams (for example <b>questions</b>) with <b>Open folder</b> below, or drop it or exam files on this page. ` +
+      `.json and .txt exams are read; a .txt is converted when it is opened.</p>`;
+  } else {
+    h += `<table class="pe-table"><tr><th>File</th><th>Exam</th><th class="n">Questions</th></tr>`;
+    rows.forEach((r, k) => {
+      const c = k === cur ? ` class="cur"` : "";
+      if (r.dir) { h += `<tr${c} data-k="${k}"><td colspan="3" class="dir">${r.name === "../" ? "⬑ .." : "📁 " + esc(r.name.replace(/\/$/, ""))}</td></tr>`; return; }
+      const got = info.get(r.path);
+      if (got?.error) { h += `<tr${c} data-k="${k}"><td>${esc(r.name)}</td><td colspan="2" class="err">${esc(got.error)}</td></tr>`; return; }
+      h += `<tr${c} data-k="${k}"><td>${esc(r.name)}</td><td>${esc(got?.exam?.title ?? "…")}</td><td class="n">${got?.exam?.questions.length ?? ""}</td></tr>`;
+    });
+    h += `</table>`;
+  }
+  h += `<div class="pe-sect">Options</div><div class="pe-list">`;
+  OPTIONS.forEach((name, k) => {
+    const at = rows.length + k;
+    h += `<div class="pe-opt${cur === at ? " cursor" : ""}" data-k="${at}"><span class="pe-mark box${opts[k] ? " on" : ""}"></span><span class="pe-text">${esc(name)}</span></div>`;
+  });
+  const skinRow = rows.length + OPTIONS.length, onSkin = cur === skinRow;
+  h += `</div><div class="pe-sect">Skin</div><div class="pe-skins${onSkin ? " cursor" : ""}" data-k="${skinRow}">` +
+    SKINS.map((s) => `<span class="pe-skin" data-pick-skin="${s}"><span class="pe-mark radio${s === skin ? " on" : ""}"></span>${esc(s)}</span>`).join("") + `</div>`;
+  const keys = `↑/↓ choose · ${onSkin ? "←/→ skin" : "Enter open / toggle"} · Backspace up`;
+  $("app").innerHTML = peWindow("exam", `<span>${exams} exam${exams === 1 ? "" : "s"}</span><span>${esc(where || "no folder open")}</span>`,
+    `Select an exam to start it`, h,
+    `<span class="pe-hint">${keys}</span><span class="pe-space"></span>` +
+    `<label class="pe-btn" for="pick-folder"><span>Open folder</span></label><label class="pe-btn" for="pick-files"><span>Open file</span></label>`);
+  $("foot").innerHTML = "";
+  document.querySelector(".pe-table tr.cur, .pe-opt.cursor, .pe-skins.cursor")?.scrollIntoView({ block: "nearest" });
+}
+
+/** Pearson review: a results table, the score on top */
+function renderReviewPearson() {
+  const n = exam.questions.length;
+  let right = 0, rowsHtml = "";
+  exam.questions.forEach((q, k) => {
+    const s = states[k];
+    const first = (opts[NOQ] ? "" : q.text.split("\n").find((l) => l.trim() && !l.startsWith("```"))) || "";
+    const [cls, label] = !s.submitted ? ["un", "Unanswered"] : isRight(q, s) ? ["ok", "Correct"] : ["bad", "Incorrect"];
+    if (cls === "ok") right++;
+    rowsHtml += `<tr class="${k === review ? "cur" : ""}" data-r="${k}"><td class="n">${k + 1}</td><td class="${cls}">${label}</td>` +
+      `<td>${s.flag ? PE.flagOn : ""}</td><td class="txt">${esc(first)}</td></tr>`;
+  });
+  const h = `<div class="pe-score"><b>${right}</b> of ${n} correct · ${n - right} incorrect or unanswered · ${Math.round((right / n) * 100)}%</div>` +
+    `<table class="pe-table review"><tr><th class="n">#</th><th>Result</th><th>Flag</th><th>Question</th></tr>${rowsHtml}</table>`;
+  $("app").innerHTML = peWindow(exam.title, `<span>Review</span><span>${PE.count}${n} questions</span>`,
+    `Review Screen · select a question to go back to it`, h,
+    `<span class="pe-hint">↑/↓ choose · Enter open · R/Esc back</span><span class="pe-space"></span>` +
+    `<button class="pe-btn" data-act="KeyR"><span><u>R</u>eturn to questions</span></button>` +
+    `<button class="pe-btn pe-next" data-act="KeyQ"><span>End Exam</span></button>`);
+  $("foot").innerHTML = quitAsk();
+  document.querySelector(".pe-table tr.cur")?.scrollIntoView({ block: "nearest" });
+}
+
 function renderMenu(fresh) {
   screen = "menu";
   const rows = listDir();
@@ -405,6 +665,7 @@ function renderMenu(fresh) {
     if (!dir && first >= 0) cur = first;
   }
   rows.filter((r) => !r.dir).forEach(readInfo);
+  if (skin === "Pearson") return renderMenuPearson(rows);
   const w = Math.max(0, ...rows.filter((r) => !r.dir).map((r) => r.name.length));
   let h = `<div class="h1">exam</div><div class="h2">choose an exam: ${esc(rootName ? rootName + "/" + dir : dir || "")}</div><hr>`;
   if (!files.length) {
@@ -462,11 +723,13 @@ function start(e) {
   // src: the question's number in the file, shown as "SOURCE Q12" when the order is random
   let qs = e.questions.map((q, k) => ({ ...q, src: k }));
   if (opts[RANDQ]) qs = shuffled(qs);
-  if (opts[RANDA]) qs = qs.map((q) => (q.shuffle === false ? q : { ...q, choices: shuffled(q.choices) }));
+  // dropdown: the rows change places, each row's list keeps its order
+  if (opts[RANDA]) qs = qs.map((q) => (q.shuffle === false ? q : q.type === "dropdown" ? { ...q, drops: shuffled(q.drops) } : { ...q, choices: shuffled(q.choices) }));
   exam = { ...e, questions: qs };
-  // http_pro starts every question with nothing chosen, as its answer sheet shows
-  const blank = (q) => ({ ...newState(q), picks: q.choices.map(() => false) });
-  states = exam.questions.map(opts[SHOW] ? withAnswer : skin === "http_pro" ? blank : newState);
+  // http_pro and Pearson start every question with nothing chosen
+  const blank = (q) => (q.type === "dropdown" ? newState(q) : { ...newState(q), picks: q.choices.map(() => false) });
+  states = exam.questions.map(opts[SHOW] ? withAnswer : skin !== "terminal" ? blank : newState);
+  peNav = false;
   [i, help, review, reviewed, quitting, bigPic] = [0, false, null, false, false, false];
   screen = "exam";
   renderExam(true);
@@ -491,13 +754,30 @@ const quitAsk = () => (quitting ? `<span class="ask">Quit to the exam list?  Y y
 const proFold = [false, false]; // accuracy, answer sheet folded by their − buttons
 const HOME = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>`;
 
+/** dropdown rows in http_pro: the statement, a Select… box, and under the box its list while it is open */
+function dropRowsPro(q, s, reveal) {
+  return q.drops.map((d, r) => {
+    const k = dropKind(q, s, r, reveal), cursor = s.cursor === r && !s.submitted ? " cursor" : "";
+    const chosen = d.choices[s.picks[r]]?.text, right = d.choices.find((c) => c.correct)?.text;
+    // the right option under the statement: after a wrong check, or while S shows the answers
+    const hint = right !== undefined && (k === "incorrect" || (s.show && !(s.submitted && reveal))) ? `<div class="pro-drop-answer">✓ ${esc(right)}</div>` : "";
+    let h = `<div class="pro-drop ${k}${cursor}${s.open === r ? " open" : ""}" data-d="${r}"><span class="letter">${r + 1}</span>` +
+      `<span>${esc(d.text)}${hint}</span><span class="pro-select${chosen === undefined ? " empty" : ""}"><span>${esc(chosen ?? "Select…")}</span><i>▾</i></span>`;
+    if (s.open === r) {
+      h += `<div class="pro-menu">` + d.choices.map((c, j) =>
+        `<div class="pro-menu-opt${j === s.hl ? " hl" : ""}${j === s.picks[r] ? " on" : ""}" data-o="${j}"><b>${letter(j)}</b><span>${esc(c.text)}</span></div>`).join("") + `</div>`;
+    }
+    return h + `</div>`;
+  }).join("");
+}
+
 function renderExamPro(top) {
   const q = exam.questions[i], s = states[i], n = exam.questions.length;
   const reveal = !opts[HIDE] || reviewed;
   let right = 0, wrong = 0, left = 0;
   exam.questions.forEach((x, k) => { if (!states[k].submitted) left++; else if (isRight(x, states[k])) right++; else wrong++; });
   const many = q.choices.filter((c) => c.correct).length;
-  const kind = (q.type === "single" ? "" : `CHOOSE ${many} · `) + `SOURCE Q${(q.src ?? i) + 1}`;
+  const kind = (q.type === "single" ? "" : q.type === "dropdown" ? "DROPDOWN · " : `CHOOSE ${many} · `) + `SOURCE Q${(q.src ?? i) + 1}`;
   let h = `<div class="pro-top"><button class="home" data-act="KeyQ" title="back to the exam list">${HOME}</button>` +
     `<span class="pro-title">${esc(exam.title)}</span><span class="dim">${esc(OPTIONS.filter((_, k) => opts[k]).join(" · "))}</span></div>`;
   h += `<div class="pro-body"><section class="pro-card">`;
@@ -506,6 +786,7 @@ function renderExamPro(top) {
   if (!opts[NOQ]) h += fmt(q.text, "pro-q");
   if (!opts[NOQ] && q.image.startsWith("data:image")) h += `<img class="pic${bigPic ? " big" : ""}" src="${esc(q.image)}" alt="picture" data-act="KeyI">`;
   const labels = { correct: "CORRECT", incorrect: "INCORRECT" };
+  if (q.type === "dropdown") h += dropRowsPro(q, s, reveal);
   q.choices.forEach((c, j) => {
     const k = rowKind(q, s, j, reveal);
     const cursor = s.cursor === j && !s.submitted ? " cursor" : "";
@@ -515,13 +796,15 @@ function renderExamPro(top) {
     h += `<div class="pro-expl"><div class="pro-cap"><span>EXPLANATION</span></div>${fmt(q.explanation.trim() || "(no explanation)", "expl")}</div>`;
   }
   if (help) h += `<div class="pro-expl"><div class="pro-cap"><span>KEYS</span></div><div class="help">${KEYS.map(([k, w]) => `<span>${esc(k)}</span><span>${esc(w)}</span>`).join("")}</div></div>`;
-  const picked = s.submitted || s.picks.some(Boolean);
+  const picked = s.submitted || s.picks.some((p) => p !== false && p !== -1);
   h += `<div class="pro-actions"><button class="${i === 0 ? "off" : ""}" data-act="ArrowLeft">← Previous</button><span class="space"></span>` +
     `<button data-act="KeyR">Finish &amp; score</button>` +
     `<button class="primary${picked ? "" : " off"}" data-act="Enter">${s.submitted ? "Next →" : "Check answer"}</button></div>`;
-  const last = q.choices.length;
-  h += `<div class="pro-keys"><kbd>A</kbd> – <kbd>${letter(last - 1)}</kbd> or <kbd>1</kbd> – <kbd>${Math.min(last, 6)}</kbd> pick · ` +
-    `<kbd>Enter</kbd> check or continue · <kbd>←</kbd> <kbd>→</kbd> previous / next · <kbd>S</kbd> show · <kbd>E</kbd> explain · <kbd>H</kbd> keys</div></section>`;
+  const last = q.type === "dropdown" ? Math.max(1, ...q.drops.map((d) => d.choices.length)) : q.choices.length;
+  h += q.type === "dropdown"
+    ? `<div class="pro-keys"><kbd>↑</kbd> <kbd>↓</kbd> row · <kbd>Enter</kbd> open, choose, then check · <kbd>A</kbd> – <kbd>${letter(last - 1)}</kbd> pick for the row · `
+    : `<div class="pro-keys"><kbd>A</kbd> – <kbd>${letter(last - 1)}</kbd> or <kbd>1</kbd> – <kbd>${Math.min(last, 6)}</kbd> pick · <kbd>Enter</kbd> check or continue · `;
+  h += `<kbd>←</kbd> <kbd>→</kbd> previous / next · <kbd>S</kbd> show · <kbd>E</kbd> explain · <kbd>H</kbd> keys</div></section>`;
   h += `<aside class="pro-side"><div class="pro-panel"><div class="pro-cap"><span>ACCURACY</span>` +
     `<button class="fold" data-fold="0" title="fold">${proFold[0] ? "+" : "—"}</button></div>`;
   if (!proFold[0]) {
@@ -536,7 +819,9 @@ function renderExamPro(top) {
     exam.questions.forEach((x, k) => {
       const st = states[k], shown = st.submitted && reveal;
       h += `<div class="pro-sheet-row${k === i ? " cur" : ""}" data-q="${k}"><span class="num">${String(k + 1).padStart(2, "0")}</span>` +
-        x.choices.map((c, j) => `<i class="${!st.picks[j] ? "" : !shown ? "on" : c.correct ? "ok" : "bad"}">${letter(j)}</i>`).join("") + `</div>`;
+        (x.type === "dropdown"
+          ? x.drops.map((d, r) => `<i class="${st.picks[r] < 0 ? "" : !shown ? "on" : d.choices[st.picks[r]]?.correct ? "ok" : "bad"}">${r + 1}</i>`)
+          : x.choices.map((c, j) => `<i class="${!st.picks[j] ? "" : !shown ? "on" : c.correct ? "ok" : "bad"}">${letter(j)}</i>`)).join("") + `</div>`;
     });
     h += `</div>`;
   }
@@ -554,18 +839,97 @@ function renderExamPro(top) {
   }
 }
 
+/** Pearson skin: a test-centre window, blue frame, title and timer on top, Flag for Review, Help / Navigator / Next below */
+let peNav = false;      // the Navigator list is open
+const PE = {
+  clock: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.2V8l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  count: `<svg viewBox="0 0 16 16"><rect x="1.5" y="5" width="11" height="8" rx="1" fill="currentColor"/><rect x="3.5" y="3" width="11" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`,
+  flag: `<svg viewBox="0 0 16 16"><path d="M3 15V2m0 1h8.5l-2 3.2 2 3.3H3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+  flagOn: `<svg viewBox="0 0 16 16"><path d="M3 15V2" stroke="currentColor" stroke-width="1.3"/><path d="M3 3h8.5l-2 3.2 2 3.3H3z" fill="#f5c400" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>`,
+  help: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 6.3a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.3v.4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="11.8" r=".9" fill="currentColor"/></svg>`,
+  nav: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2" fill="currentColor"/><circle cx="8" cy="2.6" r="1.6" fill="currentColor"/><circle cx="8" cy="13.4" r="1.6" fill="currentColor"/><circle cx="2.6" cy="8" r="1.6" fill="currentColor"/><circle cx="13.4" cy="8" r="1.6" fill="currentColor"/><circle cx="4.2" cy="4.2" r="1.3" fill="currentColor"/><circle cx="11.8" cy="11.8" r="1.3" fill="currentColor"/><circle cx="11.8" cy="4.2" r="1.3" fill="currentColor"/><circle cx="4.2" cy="11.8" r="1.3" fill="currentColor"/></svg>`,
+  next: `<svg viewBox="0 0 16 16"><path d="M2 8h10M8 3.5 12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>`,
+  prev: `<svg viewBox="0 0 16 16"><path d="M14 8H4M8 3.5 3.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>`,
+};
+
+
+function renderExamPearson(top) {
+  const q = exam.questions[i], s = states[i], n = exam.questions.length;
+  const reveal = !opts[HIDE] || reviewed;
+  // a button with its key letter underlined, as on the test-centre screen
+  const btn = (act, icon, word, key, cls = "") =>
+    `<button class="pe-btn ${cls}" data-act="${act}">${icon}<span>${key < 0 ? esc(word) : `${esc(word.slice(0, key))}<u>${esc(word[key])}</u>${esc(word.slice(key + 1))}`}</span></button>`;
+  let h = `<div class="pe-frame"><div class="pe-title"><span class="pe-name">${esc(exam.title)}</span>` +
+    `<span class="pe-right"><span>${PE.clock}<span>Time Remaining UU:UU</span></span><span>${PE.count}${i + 1} of ${n}</span></span></div>`;
+  h += `<div class="pe-sub"><span>${esc(OPTIONS.filter((_, k) => opts[k]).join(" · "))}</span>` +
+    `<button class="pe-flag${s.flag ? " on" : ""}" data-act="KeyM">${s.flag ? PE.flagOn : PE.flag}<span>Flag for Review</span></button></div>`;
+  h += `<div class="pe-main"><div class="pe-page">`;
+  if (!opts[NOQ]) h += fmt(q.text, "pe-q");
+  if (!opts[NOQ] && q.image.startsWith("data:image")) h += `<img class="pic${bigPic ? " big" : ""}" src="${esc(q.image)}" alt="picture" data-act="KeyI">`;
+  if (q.type === "multiple") h += `<div class="pe-note">Choose ${q.choices.filter((c) => c.correct).length}.</div>`;
+  if (q.type === "dropdown") h += `<div class="pe-drops">${dropRowsPro(q, s, reveal)}</div>`;
+  const labels = { correct: "✓ Correct", incorrect: "✗ Incorrect", answer: "✓" };
+  q.choices.forEach((c, j) => {
+    const k = rowKind(q, s, j, reveal);
+    const cursor = s.cursor === j && !s.submitted ? " cursor" : "";
+    h += `<div class="pe-opt ${k}${cursor}" data-j="${j}"><span class="pe-mark ${q.type === "multiple" ? "box" : "radio"}${s.picks[j] ? " on" : ""}"></span>` +
+      `<span class="pe-text">${esc(c.text)}</span><span class="pe-label">${labels[k] || ""}</span></div>`;
+  });
+  if (s.explain || (opts[EXPLAIN] && ((s.submitted && reveal) || s.show))) {
+    h += `<div class="pe-box"><div class="pe-box-title">Explanation</div>${fmt(q.explanation.trim() || "(no explanation)", "expl")}</div>`;
+  }
+  if (help) h += `<div class="pe-box"><div class="pe-box-title">Keys</div><div class="help">${KEYS.map(([k, w]) => `<span>${esc(k)}</span><span>${esc(w)}</span>`).join("")}</div></div>`;
+  h += `</div></div>`;
+  h += `<div class="pe-bottom">${btn("KeyH", PE.help, "Help", 0)}${btn("KeyR", "", "Review", 0)}<span class="pe-space"></span>` +
+    (i > 0 ? btn("ArrowLeft", PE.prev, "Previous", 0) : "") + btn("KeyV", PE.nav, "Navigator", 2) +
+    (s.submitted ? "" : btn("Enter", "", "Check", -1)) +
+    btn(i + 1 === n ? "KeyR" : "ArrowRight", "", i + 1 === n ? "End" : "Next", i + 1 === n ? -1 : 0, "pe-next") + `</div>`;
+  // the Navigator: every question with its status; a click goes to it
+  if (peNav) {
+    h += `<div class="pe-nav"><div class="pe-nav-win"><div class="pe-nav-head"><span>Navigator - select a question to go to it</span>` +
+      `<button class="pe-btn" data-act="KeyV">Close</button></div><div class="pe-nav-list"><table><tr><th>Question #</th><th>Status</th><th>Flagged for Review</th></tr>`;
+    exam.questions.forEach((x, k) => {
+      const st = states[k], answered = st.submitted || st.picks.some((p) => p !== false && p !== -1);
+      h += `<tr class="${k === i ? "cur" : ""}" data-q="${k}"><td>Question ${k + 1}</td><td class="${answered ? "" : "un"}">${st.submitted ? "Checked" : answered ? "Answered" : "Unanswered"}</td>` +
+        `<td>${st.flag ? PE.flagOn : ""}</td></tr>`;
+    });
+    h += `</table></div></div></div>`;
+  }
+  h += `</div>`;
+  // the question page scrolls inside the frame: back to the top for a new question, kept otherwise
+  const peY = document.querySelector(".pe-main")?.scrollTop ?? 0;
+  $("app").innerHTML = h;
+  $("foot").innerHTML = quitAsk();
+  document.querySelector(".pe-main").scrollTop = top ? 0 : peY;
+  document.querySelector(".pe-nav tr.cur")?.scrollIntoView({ block: "nearest" });
+}
+
 function renderExam(top) {
   if (review !== null) return renderReview();
   if (skin === "http_pro") return renderExamPro(top);
+  if (skin === "Pearson") return renderExamPearson(top);
   const q = exam.questions[i], s = states[i], n = exam.questions.length;
   const reveal = !opts[HIDE] || reviewed;
-  const kind = (q.type === "single" ? "single-choice" : `multiple-choice (choose ${q.choices.filter((c) => c.correct).length})`) +
+  const kind = (q.type === "single" ? "single-choice" : q.type === "dropdown" ? `dropdown (${q.drops.length} rows)`
+    : `multiple-choice (choose ${q.choices.filter((c) => c.correct).length})`) +
     (opts[RANDQ] ? ` · file Q${q.src + 1}` : "");
   let h = `<div class="h1">${esc(header())}</div><div class="h2">${kind}</div><hr>`;
   h += fmt(opts[NOQ] ? `Q${i + 1}.` : `Q${i + 1}. ${q.text}`, "text");
   if (!opts[NOQ] && q.image.startsWith("data:image")) h += `<img class="pic${bigPic ? " big" : ""}" src="${esc(q.image)}" alt="picture" data-act="KeyI">`;
   h += `<div class="gap"></div>`;
   const labels = { correct: "CORRECT", incorrect: "INCORRECT" };
+  // dropdown: "1. statement  [choice ▾]", and the open row's list under it
+  q.drops.forEach((d, r) => {
+    const k = dropKind(q, s, r, reveal);
+    const mark = s.cursor === r && !s.submitted ? "›" : " ";
+    const chosen = d.choices[s.picks[r]]?.text, right = d.choices.find((c) => c.correct)?.text;
+    const hint = right !== undefined && (k === "incorrect" || (s.show && !(s.submitted && reveal))) ? `  <span class="good">→ ${esc(right)}</span>` : "";
+    h += `<div class="row dd ${k === "sel" ? "plain" : k}" data-d="${r}"><span>${mark}${r + 1}.</span>` +
+      `<span>${esc(d.text)}  <span class="pick">[${esc(chosen ?? "select")} ▾]</span>${hint}</span><span class="label">${labels[k] || ""}</span></div>`;
+    if (s.open === r) d.choices.forEach((c, j) => {
+      h += `<div class="row dropopt${j === s.hl ? " cur" : ""}" data-o="${j}"><span>${j === s.hl ? "   ›" : "    "}${letter(j)})</span><span>${esc(c.text)}</span><span></span></div>`;
+    });
+  });
   q.choices.forEach((c, j) => {
     const k = rowKind(q, s, j, reveal);
     const mark = s.cursor === j && !s.submitted ? "›" : " ";
@@ -593,6 +957,7 @@ function renderExam(top) {
 }
 
 function renderReview() {
+  if (skin === "Pearson") return renderReviewPearson();
   const n = exam.questions.length;
   let wrong = 0;
   let h = `<div class="h1">${esc(header())}</div><div class="h2">review</div><hr>`;
@@ -635,14 +1000,16 @@ function examKey(code) {
   const choose = { KeyA: 0, KeyB: 1, KeyC: 2, KeyD: 3, KeyF: 5, Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Digit5: 4, Digit6: 5 };
   if (code in choose) pick(q, s, choose[code]);
   else if (code === "KeyE") s.explain = !s.explain;
-  else if (code === "Space") pick(q, s, s.cursor);
+  else if (skin === "Pearson" && code === "KeyM") s.flag = !s.flag;
+  else if (skin === "Pearson" && code === "KeyV") peNav = !peNav;
+  else if (code === "Space") { if (q.type === "dropdown") dropToggle(q, s, s.cursor); else pick(q, s, s.cursor); }
   else if (code === "KeyS") s.show = !s.show;
   else if (code === "KeyI") bigPic = !bigPic && !opts[NOQ] && q.image.startsWith("data:image");
   else if (code === "KeyN" || code === "ArrowRight" || code === "PageDown") i = Math.min(n - 1, i + 1);
   else if (code === "KeyP" || code === "ArrowLeft" || code === "PageUp") i = Math.max(0, i - 1);
   else if (code === "KeyH") help = !help;
   else if (code === "KeyR") review = i;
-  else if (code === "KeyQ" || code === "Escape") { if (bigPic) bigPic = false; else quitting = true; }
+  else if (code === "KeyQ" || code === "Escape") { if (bigPic) bigPic = false; else if (peNav) peNav = false; else if (s.open >= 0) s.open = -1; else quitting = true; }
   else if (code === "Enter") { if (enter(q, s)) { if (reviewed || i + 1 === n) review = i; else i++; } }
   else if (code === "ArrowUp") arrow(q, s, true);
   else if (code === "ArrowDown") arrow(q, s, false);
@@ -668,12 +1035,18 @@ document.addEventListener("click", (e) => {
   const fold = e.target.closest("[data-fold]");
   if (fold) { proFold[fold.dataset.fold] = !proFold[fold.dataset.fold]; renderExam(); return; }
   const sheetRow = e.target.closest("[data-q]");
-  if (sheetRow) { i = Number(sheetRow.dataset.q); bigPic = false; renderExam(true); return; }
-  const row = e.target.closest("[data-k],[data-j],[data-r]");
-  if (!row) return;
+  if (sheetRow) { i = Number(sheetRow.dataset.q); bigPic = false; peNav = false; renderExam(true); return; }
+  const row = e.target.closest("[data-k],[data-j],[data-r],[data-o],[data-d]");
+  if (!row) {
+    // a click anywhere else closes an open dropdown list
+    if (screen === "exam" && review === null && states[i].open >= 0) { states[i].open = -1; renderExam(); }
+    return;
+  }
   if (screen === "menu") { cur = Number(row.dataset.k); menuKey("Enter"); }
   else if (row.dataset.r !== undefined) { review = Number(row.dataset.r); examKey("Enter"); }
   else if (row.dataset.j !== undefined) { pick(exam.questions[i], states[i], Number(row.dataset.j)); renderExam(); }
+  else if (row.dataset.o !== undefined) { pick(exam.questions[i], states[i], Number(row.dataset.o)); renderExam(); }
+  else if (row.dataset.d !== undefined) { dropToggle(exam.questions[i], states[i], Number(row.dataset.d)); renderExam(); }
 });
 
 $("pick-folder").addEventListener("change", (e) => setFiles([...e.target.files].map((f) => ({ path: f.webkitRelativePath || f.name, file: f }))));
