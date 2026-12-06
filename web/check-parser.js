@@ -48,9 +48,12 @@ m.cursor = 1;
 const checks = [
   [s.show && s.cursor === 2 && s.picks.join() === 'false,false,true,false', 'always show answers selects the right single answer'],
   [ctx.enter(multi, m) === false && m.picks[1] && !m.submitted, 'Enter on an unchosen multiple row chooses it'],
-  [ctx.enter(multi, m) === false && m.submitted, 'Enter on a chosen row checks'],
-  [ctx.enter(multi, m) === true, 'Enter after checking goes on'],
   [!ctx.isRight(multi, m), 'one of two right answers is not right'],
+  [ctx.enter(multi, m) === false && !m.picks[1] && !m.submitted, 'Enter on a chosen row with 1 of 2 chosen takes it back'],
+  [(ctx.enter(multi, m), m.cursor = 3, ctx.enter(multi, m), m.picks.join() === 'false,true,false,true' && !m.submitted), 'Enter chooses a second row'],
+  [ctx.enter(multi, m) === false && m.submitted, 'Enter on a chosen row with 2 of 2 chosen checks'],
+  [ctx.enter(multi, m) === true, 'Enter after checking goes on'],
+  [ctx.isRight(multi, m), 'both right answers are right'],
 ];
 for (const [ok, what] of checks) { if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); }
 process.exit(bad ? 1 : 0);

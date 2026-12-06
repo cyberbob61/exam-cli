@@ -417,6 +417,16 @@ function newState(q) {
   return { picks: q.choices.map((_, j) => q.type === "single" && j === 0), submitted: false, show: false, explain: false, cursor: 0 };
 }
 
+/** a question as the exam starts it; blank (http_pro and Pearson): single-choice starts with nothing chosen too */
+function freshState(q, blank) {
+  return q.type === "dropdown" || !blank ? newState(q) : { ...newState(q), picks: q.choices.map(() => false) };
+}
+
+/** U (undo): the question's answer is cleared and can be given again; flag, shown answers and explanation stay */
+function undo(q, s, blank) {
+  Object.assign(s, freshState(q, blank), { show: s.show, explain: s.explain });
+}
+
 /** "always show answers": S already pressed and the pointer on the first right option (single-choice selects it) */
 function withAnswer(q) {
   if (q.type === "dropdown") return { ...newState(q), show: true, picks: q.drops.map((d) => d.choices.findIndex((c) => c.correct)) };
@@ -489,7 +499,16 @@ function enter(q, s) {
     dropToggle(q, s, s.picks[s.cursor] < 0 ? s.cursor : empty);
     return false;
   }
-  if (q.type === "multiple" && s.picks[s.cursor] === false) { s.picks[s.cursor] = true; return false; }
+  // multiple-choice: Enter chooses the row under the pointer; on a chosen row it checks once as many rows are
+  // chosen as the question asks for, and with fewer (or more) chosen it takes that row back
+  if (q.type === "multiple") {
+    if (s.cursor >= s.picks.length) return false;
+    if (!s.picks[s.cursor]) { s.picks[s.cursor] = true; return false; }
+    const need = q.choices.filter((c) => c.correct).length;
+    if (s.picks.filter(Boolean).length !== need) { s.picks[s.cursor] = false; return false; }
+    s.submitted = true;
+    return false;
+  }
   // single-choice with nothing chosen yet (the http_pro skin starts that way): choose the row under the pointer
   if (!s.picks.includes(true)) { if (s.picks.length) s.picks[s.cursor] = true; return false; }
   s.submitted = s.picks.includes(true);
@@ -519,7 +538,7 @@ const shuffled = (list) => {
   return a;
 };
 const KEYS = [["A–D, F", "choose option (or 1–6)"], ["↑ / ↓", "move"], ["Space", "choose / toggle (dropdown: open or close the row's list)"], ["Enter", "choose / check / next"],
-  ["S", "show answer"], ["E", "explain"], ["I", "enlarge picture"], ["← / →", "previous / next question (also P / N)"],
+  ["S", "show answer"], ["U", "undo: clear this question's answer"], ["E", "explain"], ["I", "enlarge picture"], ["← / →", "previous / next question (also P / N)"],
   ["R", "review all questions"], ["M, V", "Pearson skin: flag for review, navigator"], ["H", "hide help"], ["Q, Esc", "quit to the exam list"]];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -726,9 +745,7 @@ function start(e) {
   // dropdown: the rows change places, each row's list keeps its order
   if (opts[RANDA]) qs = qs.map((q) => (q.shuffle === false ? q : q.type === "dropdown" ? { ...q, drops: shuffled(q.drops) } : { ...q, choices: shuffled(q.choices) }));
   exam = { ...e, questions: qs };
-  // http_pro and Pearson start every question with nothing chosen
-  const blank = (q) => (q.type === "dropdown" ? newState(q) : { ...newState(q), picks: q.choices.map(() => false) });
-  states = exam.questions.map(opts[SHOW] ? withAnswer : skin !== "terminal" ? blank : newState);
+  states = exam.questions.map((q) => (opts[SHOW] ? withAnswer(q) : freshState(q, skin !== "terminal")));
   peNav = false;
   [i, help, review, reviewed, quitting, bigPic] = [0, false, null, false, false, false];
   screen = "exam";
@@ -798,13 +815,14 @@ function renderExamPro(top) {
   if (help) h += `<div class="pro-expl"><div class="pro-cap"><span>KEYS</span></div><div class="help">${KEYS.map(([k, w]) => `<span>${esc(k)}</span><span>${esc(w)}</span>`).join("")}</div></div>`;
   const picked = s.submitted || s.picks.some((p) => p !== false && p !== -1);
   h += `<div class="pro-actions"><button class="${i === 0 ? "off" : ""}" data-act="ArrowLeft">← Previous</button><span class="space"></span>` +
+    `<button class="${picked ? "" : "off"}" data-act="KeyU" title="clear this question's answer (U)">Undo</button>` +
     `<button data-act="KeyR">Finish &amp; score</button>` +
-    `<button class="primary${picked ? "" : " off"}" data-act="Enter">${s.submitted ? "Next →" : "Check answer"}</button></div>`;
+    `<button class="primary${picked ? "" : " off"}" data-act="${s.submitted ? "Enter" : "Check"}">${s.submitted ? "Next →" : "Check answer"}</button></div>`;
   const last = q.type === "dropdown" ? Math.max(1, ...q.drops.map((d) => d.choices.length)) : q.choices.length;
   h += q.type === "dropdown"
     ? `<div class="pro-keys"><kbd>↑</kbd> <kbd>↓</kbd> row · <kbd>Enter</kbd> open, choose, then check · <kbd>A</kbd> – <kbd>${letter(last - 1)}</kbd> pick for the row · `
     : `<div class="pro-keys"><kbd>A</kbd> – <kbd>${letter(last - 1)}</kbd> or <kbd>1</kbd> – <kbd>${Math.min(last, 6)}</kbd> pick · <kbd>Enter</kbd> check or continue · `;
-  h += `<kbd>←</kbd> <kbd>→</kbd> previous / next · <kbd>S</kbd> show · <kbd>E</kbd> explain · <kbd>H</kbd> keys</div></section>`;
+  h += `<kbd>←</kbd> <kbd>→</kbd> previous / next · <kbd>S</kbd> show · <kbd>U</kbd> undo · <kbd>E</kbd> explain · <kbd>H</kbd> keys</div></section>`;
   h += `<aside class="pro-side"><div class="pro-panel"><div class="pro-cap"><span>ACCURACY</span>` +
     `<button class="fold" data-fold="0" title="fold">${proFold[0] ? "+" : "—"}</button></div>`;
   if (!proFold[0]) {
@@ -882,7 +900,7 @@ function renderExamPearson(top) {
   h += `</div></div>`;
   h += `<div class="pe-bottom">${btn("KeyH", PE.help, "Help", 0)}${btn("KeyR", "", "Review", 0)}<span class="pe-space"></span>` +
     (i > 0 ? btn("ArrowLeft", PE.prev, "Previous", 0) : "") + btn("KeyV", PE.nav, "Navigator", 2) +
-    (s.submitted ? "" : btn("Enter", "", "Check", -1)) +
+    btn("KeyU", "", "Undo", 0) + (s.submitted ? "" : btn("Check", "", "Check", -1)) +
     btn(i + 1 === n ? "KeyR" : "ArrowRight", "", i + 1 === n ? "End" : "Next", i + 1 === n ? -1 : 0, "pe-next") + `</div>`;
   // the Navigator: every question with its status; a click goes to it
   if (peNav) {
@@ -948,6 +966,7 @@ function renderExam(top) {
     `<button data-act="Enter" title="${s.submitted ? "next" : "check"}"><b>Enter</b><span class="w"> ${s.submitted ? "next" : "check"}</span></button>` +
     `<button data-act="ArrowRight" title="next"><span class="w">next </span><b>→</b></button>` +
     `<button data-act="KeyS" title="show answer"><b>S</b><span class="w"> show</span></button>` +
+    `<button data-act="KeyU" title="undo: clear this question's answer"><b>U</b><span class="w"> undo</span></button>` +
     `<button data-act="KeyE" title="explain"><b>E</b><span class="w"> explain</span></button>` +
     `<button data-act="KeyR" title="review"><b>R</b><span class="w"> review</span></button>` +
     `<button data-act="KeyH" title="help"><b>H</b><span class="w"> help</span></button>` +
@@ -1004,13 +1023,16 @@ function examKey(code) {
   else if (skin === "Pearson" && code === "KeyV") peNav = !peNav;
   else if (code === "Space") { if (q.type === "dropdown") dropToggle(q, s, s.cursor); else pick(q, s, s.cursor); }
   else if (code === "KeyS") s.show = !s.show;
+  else if (code === "KeyU") undo(q, s, skin !== "terminal");
   else if (code === "KeyI") bigPic = !bigPic && !opts[NOQ] && q.image.startsWith("data:image");
   else if (code === "KeyN" || code === "ArrowRight" || code === "PageDown") i = Math.min(n - 1, i + 1);
   else if (code === "KeyP" || code === "ArrowLeft" || code === "PageUp") i = Math.max(0, i - 1);
   else if (code === "KeyH") help = !help;
   else if (code === "KeyR") review = i;
   else if (code === "KeyQ" || code === "Escape") { if (bigPic) bigPic = false; else if (peNav) peNav = false; else if (s.open >= 0) s.open = -1; else quitting = true; }
-  else if (code === "Enter") { if (enter(q, s)) { if (reviewed || i + 1 === n) review = i; else i++; } }
+  // the Check button checks whatever is chosen; Enter follows its own rules (enter)
+  else if (code === "Check" && q.type === "multiple" && s.picks.includes(true)) s.submitted = true;
+  else if (code === "Enter" || code === "Check") { if (enter(q, s)) { if (reviewed || i + 1 === n) review = i; else i++; } }
   else if (code === "ArrowUp") arrow(q, s, true);
   else if (code === "ArrowDown") arrow(q, s, false);
   else return false;

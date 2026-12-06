@@ -61,9 +61,10 @@ Keys act at once. They also work with a Russian keyboard layout (the key at the 
 | A–D, F | choose option (E is Explain, so option E is chosen with the arrows or a click) |
 | ↑ / ↓ | single-choice: move the selection; multiple-choice: move the `›` cursor |
 | Space | choose / toggle the option under the cursor |
-| Enter | single-choice: checks the answer, then goes on. Multiple-choice: chooses the row under the cursor; on a row already chosen it checks, then goes on |
+| Enter | single-choice: checks the answer, then goes on. Multiple-choice: chooses the row under the cursor; on a row already chosen it checks once as many rows are chosen as the question asks for (with fewer or more it takes that row back), then goes on. The Check button checks whatever is chosen |
 | ← / →, P / N | previous / next question |
 | S | show answer (correct rows turn green) |
+| U | undo: clears this question's answer (and its check), so it can be answered again |
 | E | explain |
 | I | enlarge the question's picture |
 | R | review all questions |
