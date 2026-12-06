@@ -225,6 +225,8 @@
     border-right: 1px solid var(--pe-line); border-radius: 0; background: none; color: #fff; font: 15px var(--pe-font); }
   [data-skin="Pearson"] .pe-btn + .pe-btn { border-left: 0; }
   [data-skin="Pearson"] .pe-btn:hover { background: #0a83c4; color: #fff; }
+  [data-skin="Pearson"] .pe-btn.off { opacity: .45; cursor: default; }
+  [data-skin="Pearson"] .pe-btn.off:hover { background: none; }
   [data-skin="Pearson"] .pe-next { border: 1px solid var(--pe-edge); margin-left: 4px; font-weight: bold; flex-direction: row-reverse; }
   .pe-btn u { text-underline-offset: 2px; }
   /* dropdown rows on the white page */
@@ -513,6 +515,11 @@ function enter(q, s) {
   if (!s.picks.includes(true)) { if (s.picks.length) s.picks[s.cursor] = true; return false; }
   s.submitted = s.picks.includes(true);
   return false;
+}
+
+/** multiple-choice: as many rows chosen as the question asks for, so the answer can be checked */
+function canCheck(q, s) {
+  return !s.submitted && s.picks.filter(Boolean).length === q.choices.filter((c) => c.correct).length;
 }
 
 /** how option j is drawn: plain, sel (chosen), correct, incorrect, answer (a right option you did not choose) */
@@ -817,7 +824,7 @@ function renderExamPro(top) {
   h += `<div class="pro-actions"><button class="${i === 0 ? "off" : ""}" data-act="ArrowLeft">← Previous</button><span class="space"></span>` +
     `<button class="${picked ? "" : "off"}" data-act="KeyU" title="clear this question's answer (U)">Undo</button>` +
     `<button data-act="KeyR">Finish &amp; score</button>` +
-    `<button class="primary${picked ? "" : " off"}" data-act="${s.submitted ? "Enter" : "Check"}">${s.submitted ? "Next →" : "Check answer"}</button></div>`;
+    `<button class="primary${picked && (s.submitted || q.type !== "multiple" || canCheck(q, s)) ? "" : " off"}" data-act="${s.submitted ? "Enter" : "Check"}">${s.submitted ? "Next →" : "Check answer"}</button></div>`;
   const last = q.type === "dropdown" ? Math.max(1, ...q.drops.map((d) => d.choices.length)) : q.choices.length;
   h += q.type === "dropdown"
     ? `<div class="pro-keys"><kbd>↑</kbd> <kbd>↓</kbd> row · <kbd>Enter</kbd> open, choose, then check · <kbd>A</kbd> – <kbd>${letter(last - 1)}</kbd> pick for the row · `
@@ -900,7 +907,7 @@ function renderExamPearson(top) {
   h += `</div></div>`;
   h += `<div class="pe-bottom">${btn("KeyH", PE.help, "Help", 0)}${btn("KeyR", "", "Review", 0)}<span class="pe-space"></span>` +
     (i > 0 ? btn("ArrowLeft", PE.prev, "Previous", 0) : "") + btn("KeyV", PE.nav, "Navigator", 2) +
-    btn("KeyU", "", "Undo", 0) + (s.submitted ? "" : btn("Check", "", "Check", -1)) +
+    btn("KeyU", "", "Undo", 0) + (s.submitted ? "" : btn("Check", "", "Check", -1, q.type === "multiple" && !canCheck(q, s) ? "off" : "")) +
     btn(i + 1 === n ? "KeyR" : "ArrowRight", "", i + 1 === n ? "End" : "Next", i + 1 === n ? -1 : 0, "pe-next") + `</div>`;
   // the Navigator: every question with its status; a click goes to it
   if (peNav) {
@@ -1030,8 +1037,8 @@ function examKey(code) {
   else if (code === "KeyH") help = !help;
   else if (code === "KeyR") review = i;
   else if (code === "KeyQ" || code === "Escape") { if (bigPic) bigPic = false; else if (peNav) peNav = false; else if (s.open >= 0) s.open = -1; else quitting = true; }
-  // the Check button checks whatever is chosen; Enter follows its own rules (enter)
-  else if (code === "Check" && q.type === "multiple" && s.picks.includes(true)) s.submitted = true;
+  // the Check button: multiple-choice is checked only with as many rows chosen as the question asks for
+  else if (code === "Check" && q.type === "multiple") { if (canCheck(q, s)) s.submitted = true; }
   else if (code === "Enter" || code === "Check") { if (enter(q, s)) { if (reviewed || i + 1 === n) review = i; else i++; } }
   else if (code === "ArrowUp") arrow(q, s, true);
   else if (code === "ArrowDown") arrow(q, s, false);
