@@ -174,19 +174,19 @@
   .pro-sheet-row i.bad { background: var(--bad); border-color: var(--bad); color: #0f131b; }
   .pro-fold { display: none; }
 
-  /* ---- skin Pearson: a test-centre window, white page in a blue frame ---- */
-  :root[data-skin="Pearson"] {
+  /* ---- skin test_centre: a test-centre window, white page in a blue frame ---- */
+  :root[data-skin="test_centre"] {
     color-scheme: light;
     --bg: #ffffff; --panel: #e9f0f7; --teal: #0075b3; --blue: #0075b3; --text: #222222; --white: #000000;
     --dim: #666666; --purple: #cfe3f5; --green: #d6efd0; --red: #f8d5d5; --err: #c62828; --gray: #eef2f6; --rule: #b9c9da;
     --pe-blue: #0075b3; --pe-sub: #8eb5e4; --pe-line: #4189be; --pe-edge: #b3cbe0;
     --pe-font: Tahoma, Verdana, "Segoe UI", "DejaVu Sans", Arial, sans-serif;
   }
-  [data-skin="Pearson"] body { font: 15px/1.45 var(--pe-font); }
-  [data-skin="Pearson"] .row { font-family: var(--pe-font); }
-  [data-skin="Pearson"] button, [data-skin="Pearson"] label.btn { border-radius: 2px; }
-  [data-skin="Pearson"] main:has(.pe-frame) { max-width: none; padding: 0; }
-  [data-skin="Pearson"] .ask { bottom: 48px; border-radius: 2px; font-family: var(--pe-font); }
+  [data-skin="test_centre"] body { font: 15px/1.45 var(--pe-font); }
+  [data-skin="test_centre"] .row { font-family: var(--pe-font); }
+  [data-skin="test_centre"] button, [data-skin="test_centre"] label.btn { border-radius: 2px; }
+  [data-skin="test_centre"] main:has(.pe-frame) { max-width: none; padding: 0; }
+  [data-skin="test_centre"] .ask { bottom: 48px; border-radius: 2px; font-family: var(--pe-font); }
   .pe-frame { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--pe-blue); color: #222; font: 15px/1.45 var(--pe-font); }
   .pe-frame svg { width: 15px; height: 15px; flex: none; }
   .pe-title { display: flex; align-items: center; gap: 16px; min-height: 46px; padding: 3px 12px 3px 10px; color: #fff; border-top: 2px solid #006bae; }
@@ -195,8 +195,8 @@
   .pe-right > span { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
   .pe-sub { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding: 0 10px 0 12px;
     background: var(--pe-sub); border-top: 2px solid #cae2ee; color: #fff; font-size: 13px; }
-  [data-skin="Pearson"] .pe-flag { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border: 0; background: none; color: #fff; font: 15px var(--pe-font); }
-  [data-skin="Pearson"] .pe-flag:hover { color: #fff; text-decoration: underline; }
+  [data-skin="test_centre"] .pe-flag { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border: 0; background: none; color: #fff; font: 15px var(--pe-font); }
+  [data-skin="test_centre"] .pe-flag:hover { color: #fff; text-decoration: underline; }
   .pe-main { flex: 1; overflow: auto; margin: 0 7px 0 14px; background: #fff; border-left: 1px solid var(--pe-edge); }
   .pe-page { max-width: 1100px; padding: 18px 26px 32px; }
   .pe-q { white-space: pre-wrap; color: #333; margin-bottom: 14px; }
@@ -221,13 +221,13 @@
   .pe-box .help { grid-template-columns: 12ch 1fr; }
   .pe-bottom { display: flex; align-items: stretch; min-height: 34px; padding: 0 2px 2px 12px; border-bottom: 2px solid var(--pe-edge); }
   .pe-space { flex: 1; }
-  [data-skin="Pearson"] .pe-btn { display: flex; align-items: center; gap: 6px; padding: 3px 12px; margin: 3px 0 0; border: 0; border-left: 1px solid var(--pe-line);
+  [data-skin="test_centre"] .pe-btn { display: flex; align-items: center; gap: 6px; padding: 3px 12px; margin: 3px 0 0; border: 0; border-left: 1px solid var(--pe-line);
     border-right: 1px solid var(--pe-line); border-radius: 0; background: none; color: #fff; font: 15px var(--pe-font); }
-  [data-skin="Pearson"] .pe-btn + .pe-btn { border-left: 0; }
-  [data-skin="Pearson"] .pe-btn:hover { background: #0a83c4; color: #fff; }
-  [data-skin="Pearson"] .pe-btn.off { opacity: .45; cursor: default; }
-  [data-skin="Pearson"] .pe-btn.off:hover { background: none; }
-  [data-skin="Pearson"] .pe-next { border: 1px solid var(--pe-edge); margin-left: 4px; font-weight: bold; flex-direction: row-reverse; }
+  [data-skin="test_centre"] .pe-btn + .pe-btn { border-left: 0; }
+  [data-skin="test_centre"] .pe-btn:hover { background: #0a83c4; color: #fff; }
+  [data-skin="test_centre"] .pe-btn.off { opacity: .45; cursor: default; }
+  [data-skin="test_centre"] .pe-btn.off:hover { background: none; }
+  [data-skin="test_centre"] .pe-next { border: 1px solid var(--pe-edge); margin-left: 4px; font-weight: bold; flex-direction: row-reverse; }
   .pe-btn u { text-underline-offset: 2px; }
   /* dropdown rows on the white page */
   .pe-drops .pro-drop { border-color: #c9d6e3; color: #333; border-radius: 2px; }
@@ -253,7 +253,7 @@
   .pe-nav { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(0, 0, 0, .25); }
   .pe-nav-win { width: min(720px, 94vw); max-height: 82vh; display: flex; flex-direction: column; background: #fff; border: 2px solid var(--pe-blue); box-shadow: 0 8px 30px rgba(0, 0, 0, .35); }
   .pe-nav-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 4px 12px; background: var(--pe-blue); color: #fff; }
-  [data-skin="Pearson"] .pe-nav-head .pe-btn { margin: 0; border: 1px solid var(--pe-edge); }
+  [data-skin="test_centre"] .pe-nav-head .pe-btn { margin: 0; border: 1px solid var(--pe-edge); }
   .pe-nav-list { overflow: auto; }
   .pe-nav table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .pe-nav th { position: sticky; top: 0; background: var(--pe-sub); color: #fff; text-align: left; font-weight: normal; padding: 5px 12px; }
@@ -263,9 +263,9 @@
   .pe-nav tr:hover td { background: #eef5fc; }
   .pe-nav tr.cur td { background: #cfe3f5; }
   @media (max-width: 640px) { .pe-name { font-size: 16px; } .pe-page { padding: 14px 12px 24px; } .pe-opt { grid-template-columns: 34px 1fr; } .pe-label { grid-column: 2; padding: 0; }
-    .pe-main { margin: 0 4px 0 6px; } [data-skin="Pearson"] .pe-btn { padding: 3px 7px; font-size: 13px; } .pe-btn svg { display: none; } }
+    .pe-main { margin: 0 4px 0 6px; } [data-skin="test_centre"] .pe-btn { padding: 3px 7px; font-size: 13px; } .pe-btn svg { display: none; } }
 
-  /* Pearson exam list and review */
+  /* test_centre exam list and review */
   .pe-sect { margin: 18px 0 8px; padding: 4px 10px; background: var(--pe-sub); color: #fff; font-weight: bold; font-size: 14px; }
   .pe-sect:first-child { margin-top: 0; }
   .pe-intro { margin: 8px 4px; color: #444; }
@@ -419,7 +419,7 @@ function newState(q) {
   return { picks: q.choices.map((_, j) => q.type === "single" && j === 0), submitted: false, show: false, explain: false, cursor: 0 };
 }
 
-/** a question as the exam starts it; blank (http_pro and Pearson): single-choice starts with nothing chosen too */
+/** a question as the exam starts it; blank (http_pro and test_centre): single-choice starts with nothing chosen too */
 function freshState(q, blank) {
   return q.type === "dropdown" || !blank ? newState(q) : { ...newState(q), picks: q.choices.map(() => false) };
 }
@@ -546,7 +546,7 @@ const shuffled = (list) => {
 };
 const KEYS = [["A–D, F", "choose option (or 1–6)"], ["↑ / ↓", "move"], ["Space", "choose / toggle (dropdown: open or close the row's list)"], ["Enter", "choose / check / next"],
   ["S", "show answer"], ["U", "undo: clear this question's answer"], ["E", "explain"], ["I", "enlarge picture"], ["← / →", "previous / next question (also P / N)"],
-  ["R", "review all questions"], ["M, V", "Pearson skin: flag for review, navigator"], ["H", "hide help"], ["Q, Esc", "quit to the exam list"]];
+  ["R", "review all questions"], ["M, V", "test_centre skin: flag for review, navigator"], ["H", "hide help"], ["Q, Esc", "quit to the exam list"]];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -556,7 +556,7 @@ try { const saved = JSON.parse(localStorage.getItem("exam-opts")); if (Array.isA
 const saveOpts = () => { try { localStorage.setItem("exam-opts", JSON.stringify(opts)); } catch {} };
 
 // skins: names of the :root[data-skin] blocks in the style; Enter on the skin row goes to the next one
-const SKINS = ["terminal", "http_pro", "Pearson"];
+const SKINS = ["terminal", "http_pro", "test_centre"];
 let skin = "terminal";
 try { skin = SKINS.includes(localStorage.getItem("exam-skin")) ? localStorage.getItem("exam-skin") : skin; } catch {}
 const applySkin = () => { document.documentElement.dataset.skin = skin; try { localStorage.setItem("exam-skin", skin); } catch {} };
@@ -617,15 +617,15 @@ function go(path) {
   renderMenu(true);
 }
 
-/** Pearson: the blue window around a screen that is not a question (exam list, review) */
+/** test_centre: the blue window around a screen that is not a question (exam list, review) */
 function peWindow(title, right, sub, page, bottom) {
   return `<div class="pe-frame"><div class="pe-title"><span class="pe-name">${esc(title)}</span><span class="pe-right">${right}</span></div>` +
     `<div class="pe-sub"><span>${sub}</span></div><div class="pe-main"><div class="pe-page">${page}</div></div>` +
     `<div class="pe-bottom">${bottom}</div></div>`;
 }
 
-/** Pearson exam list: exams as a table, options as check boxes, skins as radio buttons, all in one window */
-function renderMenuPearson(rows) {
+/** test_centre exam list: exams as a table, options as check boxes, skins as radio buttons, all in one window */
+function renderMenuCentre(rows) {
   const exams = rows.filter((r) => !r.dir).length;
   const where = rootName ? rootName + "/" + dir : dir;
   let h = `<div class="pe-sect">Exams</div>`;
@@ -660,8 +660,8 @@ function renderMenuPearson(rows) {
   document.querySelector(".pe-table tr.cur, .pe-opt.cursor, .pe-skins.cursor")?.scrollIntoView({ block: "nearest" });
 }
 
-/** Pearson review: a results table, the score on top */
-function renderReviewPearson() {
+/** test_centre review: a results table, the score on top */
+function renderReviewCentre() {
   const n = exam.questions.length;
   let right = 0, rowsHtml = "";
   exam.questions.forEach((q, k) => {
@@ -691,7 +691,7 @@ function renderMenu(fresh) {
     if (!dir && first >= 0) cur = first;
   }
   rows.filter((r) => !r.dir).forEach(readInfo);
-  if (skin === "Pearson") return renderMenuPearson(rows);
+  if (skin === "test_centre") return renderMenuCentre(rows);
   const w = Math.max(0, ...rows.filter((r) => !r.dir).map((r) => r.name.length));
   let h = `<div class="h1">exam</div><div class="h2">choose an exam: ${esc(rootName ? rootName + "/" + dir : dir || "")}</div><hr>`;
   if (!files.length) {
@@ -864,7 +864,7 @@ function renderExamPro(top) {
   }
 }
 
-/** Pearson skin: a test-centre window, blue frame, title and timer on top, Flag for Review, Help / Navigator / Next below */
+/** test_centre skin: a test-centre window, blue frame, title and timer on top, Flag for Review, Help / Navigator / Next below */
 let peNav = false;      // the Navigator list is open
 const PE = {
   clock: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.2V8l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
@@ -878,7 +878,7 @@ const PE = {
 };
 
 
-function renderExamPearson(top) {
+function renderExamCentre(top) {
   const q = exam.questions[i], s = states[i], n = exam.questions.length;
   const reveal = !opts[HIDE] || reviewed;
   // a button with its key letter underlined, as on the test-centre screen
@@ -932,7 +932,7 @@ function renderExamPearson(top) {
 function renderExam(top) {
   if (review !== null) return renderReview();
   if (skin === "http_pro") return renderExamPro(top);
-  if (skin === "Pearson") return renderExamPearson(top);
+  if (skin === "test_centre") return renderExamCentre(top);
   const q = exam.questions[i], s = states[i], n = exam.questions.length;
   const reveal = !opts[HIDE] || reviewed;
   const kind = (q.type === "single" ? "single-choice" : q.type === "dropdown" ? `dropdown (${q.drops.length} rows)`
@@ -983,7 +983,7 @@ function renderExam(top) {
 }
 
 function renderReview() {
-  if (skin === "Pearson") return renderReviewPearson();
+  if (skin === "test_centre") return renderReviewCentre();
   const n = exam.questions.length;
   let wrong = 0;
   let h = `<div class="h1">${esc(header())}</div><div class="h2">review</div><hr>`;
@@ -1026,8 +1026,8 @@ function examKey(code) {
   const choose = { KeyA: 0, KeyB: 1, KeyC: 2, KeyD: 3, KeyF: 5, Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Digit5: 4, Digit6: 5 };
   if (code in choose) pick(q, s, choose[code]);
   else if (code === "KeyE") s.explain = !s.explain;
-  else if (skin === "Pearson" && code === "KeyM") s.flag = !s.flag;
-  else if (skin === "Pearson" && code === "KeyV") peNav = !peNav;
+  else if (skin === "test_centre" && code === "KeyM") s.flag = !s.flag;
+  else if (skin === "test_centre" && code === "KeyV") peNav = !peNav;
   else if (code === "Space") { if (q.type === "dropdown") dropToggle(q, s, s.cursor); else pick(q, s, s.cursor); }
   else if (code === "KeyS") s.show = !s.show;
   else if (code === "KeyU") undo(q, s, skin !== "terminal");

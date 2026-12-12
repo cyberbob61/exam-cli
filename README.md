@@ -1,6 +1,6 @@
 # exam
 
-Exam trainer in the style of a Pearson VUE exam, built for practice (training mode), in two versions:
+Exam trainer for certification practice (training mode), in two versions:
 
 - **Web page** for Windows, Linux and macOS: one file, `exam.html`, opened in a browser. Nothing to install.
 - **Android app**, an APK.
@@ -46,7 +46,7 @@ They are built by `.github/workflows/build.yml` on every push to `master`; a `v*
     and beside it the accuracy count and an answer sheet of every question (click one to jump to it).
     A question opens with nothing chosen: the first Enter chooses the option under the pointer, the next one checks.
     Changing the question keeps the page scrolled where it was.
-  - `Pearson`: a test-centre window, white page in a blue frame, the exam title and `1 of 53` on top
+  - `test_centre`: a test-centre window, white page in a blue frame, the exam title and `1 of 53` on top
     (no timer: `Time Remaining UU:UU`). Flag for Review (M), Navigator (V) lists every question with its
     status and flag, and Help, Review, Previous, Check and Next sit in the bottom bar.
 - A `.txt` exam is read on the fly; the page cannot write a `.json` beside it.
@@ -61,7 +61,7 @@ Keys act at once. They also work with a Russian keyboard layout (the key at the 
 | A–D, F | choose option (E is Explain, so option E is chosen with the arrows or a click) |
 | ↑ / ↓ | single-choice: move the selection; multiple-choice: move the `›` cursor |
 | Space | choose / toggle the option under the cursor |
-| Enter | single-choice: checks the answer, then goes on. Multiple-choice: chooses the row under the cursor; on a row already chosen it checks once as many rows are chosen as the question asks for (with fewer or more it takes that row back), then goes on. The Check buttons of http_pro and Pearson follow the same count (greyed out until it is reached) |
+| Enter | single-choice: checks the answer, then goes on. Multiple-choice: chooses the row under the cursor; on a row already chosen it checks once as many rows are chosen as the question asks for (with fewer or more it takes that row back), then goes on. The Check buttons of http_pro and test_centre follow the same count (greyed out until it is reached) |
 | ← / →, P / N | previous / next question |
 | S | show answer (correct rows turn green) |
 | U | undo: clears this question's answer (and its check), so it can be answered again |

@@ -1,6 +1,6 @@
 # exam-cli — design spec (training mode)
 
-Console trainer in the style of a Pearson VUE exam, built for practice rather than a real exam.
+Console exam trainer, built for practice rather than a real exam.
 
 ## Principles
 - No input prompt. Keys act immediately.
